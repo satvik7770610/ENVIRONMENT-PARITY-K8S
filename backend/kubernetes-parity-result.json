@@ -1,0 +1,82 @@
+{
+    "applicationName":  "orders-api",
+    "sourceEnvironment":  "development",
+    "targetEnvironment":  "production",
+    "parityAchieved":  false,
+    "riskScore":  90,
+    "riskLevel":  "HIGH",
+    "resourcesCompared":  1,
+    "findings":  [
+                     {
+                         "ruleId":  "ENVIRONMENT_VARIABLE_SOURCE_DIFFERENCE",
+                         "resource":  "apps/v1|Deployment|default|orders-api",
+                         "path":  "spec.template.spec.containers[orders-api].env[DATABASE_URL]",
+                         "type":  "ENVIRONMENT_SOURCE_MISMATCH",
+                         "severity":  "HIGH",
+                         "riskWeight":  20,
+                         "message":  "The environment-variable source differs between environments.",
+                         "recommendation":  "Verify the variable definition or Secret/ConfigMap reference. Values are intentionally omitted."
+                     },
+                     {
+                         "ruleId":  "IMAGE_MISMATCH",
+                         "resource":  "apps/v1|Deployment|default|orders-api",
+                         "path":  "spec.template.spec.containers[orders-api].image",
+                         "type":  "MISMATCH",
+                         "severity":  "HIGH",
+                         "riskWeight":  25,
+                         "message":  "Container image references differ.",
+                         "recommendation":  "Verify the intended image version or immutable digest."
+                     },
+                     {
+                         "ruleId":  "REPLICA_COUNT_DIFFERENCE",
+                         "resource":  "apps/v1|Deployment|default|orders-api",
+                         "path":  "spec.replicas",
+                         "type":  "MISMATCH",
+                         "severity":  "LOW",
+                         "riskWeight":  5,
+                         "message":  "Replica counts differ between environments.",
+                         "recommendation":  "Confirm that the target replica count meets its availability requirements."
+                     },
+                     {
+                         "ruleId":  "RESOURCE_REQUIREMENT_DIFFERENCE",
+                         "resource":  "apps/v1|Deployment|default|orders-api",
+                         "path":  "spec.template.spec.containers[orders-api].resources.limits.cpu",
+                         "type":  "RESOURCE_REQUIREMENT_DIFFERENCE",
+                         "severity":  "MEDIUM",
+                         "riskWeight":  10,
+                         "message":  "CPU or memory limits is defined in only one environment.",
+                         "recommendation":  "Confirm the target resource policy and capacity requirements."
+                     },
+                     {
+                         "ruleId":  "RESOURCE_REQUIREMENT_DIFFERENCE",
+                         "resource":  "apps/v1|Deployment|default|orders-api",
+                         "path":  "spec.template.spec.containers[orders-api].resources.limits.memory",
+                         "type":  "RESOURCE_REQUIREMENT_DIFFERENCE",
+                         "severity":  "MEDIUM",
+                         "riskWeight":  10,
+                         "message":  "CPU or memory limits is defined in only one environment.",
+                         "recommendation":  "Confirm the target resource policy and capacity requirements."
+                     },
+                     {
+                         "ruleId":  "RESOURCE_REQUIREMENT_MISMATCH",
+                         "resource":  "apps/v1|Deployment|default|orders-api",
+                         "path":  "spec.template.spec.containers[orders-api].resources.requests.cpu",
+                         "type":  "RESOURCE_REQUIREMENT_MISMATCH",
+                         "severity":  "MEDIUM",
+                         "riskWeight":  10,
+                         "message":  "CPU or memory requests differs.",
+                         "recommendation":  "Verify that the target allocation meets workload requirements."
+                     },
+                     {
+                         "ruleId":  "RESOURCE_REQUIREMENT_MISMATCH",
+                         "resource":  "apps/v1|Deployment|default|orders-api",
+                         "path":  "spec.template.spec.containers[orders-api].resources.requests.memory",
+                         "type":  "RESOURCE_REQUIREMENT_MISMATCH",
+                         "severity":  "MEDIUM",
+                         "riskWeight":  10,
+                         "message":  "CPU or memory requests differs.",
+                         "recommendation":  "Verify that the target allocation meets workload requirements."
+                     }
+                 ],
+    "disclaimer":  "Deterministic heuristic score, not a probability of deployment failure. This comparison does not validate against a live Kubernetes cluster."
+}

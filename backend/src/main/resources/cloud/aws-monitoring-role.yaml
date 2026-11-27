@@ -1,0 +1,83 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Read-only Parity monitoring role for an AWS account.
+Parameters:
+  ParityRuntimeRoleArn:
+    Type: String
+    Description: AWS IAM role ARN used by the hosted Parity backend.
+    AllowedPattern: '^arn:aws:iam::[0-9]{12}:role/.+'
+  ParityRoleName:
+    Type: String
+    Description: Unique role name for this Parity account connection.
+    AllowedPattern: '^ParityMonitoring-[A-Za-z0-9-]{12}$'
+  ExternalId:
+    Type: String
+    Description: External ID generated for this Parity connection.
+    MinLength: 10
+    MaxLength: 100
+Resources:
+  ParityMonitoringRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: !Ref ParityRoleName
+      Description: Read-only access for Parity application status and monitoring.
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              AWS: !Ref ParityRuntimeRoleArn
+            Action: sts:AssumeRole
+            Condition:
+              StringEquals:
+                sts:ExternalId: !Ref ExternalId
+      Policies:
+        - PolicyName: ParityReadOnlyMonitoring
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Sid: MetricsAndAlarms
+                Effect: Allow
+                Action:
+                  - cloudwatch:DescribeAlarms
+                  - cloudwatch:GetMetricData
+                  - cloudwatch:GetMetricStatistics
+                  - cloudwatch:ListMetrics
+                Resource: '*'
+              - Sid: EcsStatus
+                Effect: Allow
+                Action:
+                  - ecs:DescribeClusters
+                  - ecs:DescribeServices
+                  - ecs:DescribeTasks
+                  - ecs:ListClusters
+                  - ecs:ListServices
+                  - ecs:ListTasks
+                Resource: '*'
+              - Sid: EksStatus
+                Effect: Allow
+                Action:
+                  - eks:DescribeCluster
+                  - eks:DescribeNodegroup
+                  - eks:ListClusters
+                  - eks:ListNodegroups
+                Resource: '*'
+              - Sid: SupportingInventory
+                Effect: Allow
+                Action:
+                  - autoscaling:DescribeAutoScalingGroups
+                  - ec2:DescribeInstances
+                  - ec2:DescribeRegions
+                  - ec2:DescribeTags
+                  - ecr:DescribeImages
+                  - ecr:DescribeRepositories
+                  - ecr:ListImages
+                Resource: '*'
+      Tags:
+        - Key: managed-by
+          Value: parity
+        - Key: parity-access
+          Value: monitoring-read-only
+Outputs:
+  RoleArn:
+    Description: Role ARN to save in the Parity connection profile.
+    Value: !GetAtt ParityMonitoringRole.Arn

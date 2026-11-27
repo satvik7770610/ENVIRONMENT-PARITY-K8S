@@ -1,0 +1,17 @@
+
+{
+  "applicationName": "orders-api",
+  "sourceEnvironment": "development",
+  "targetEnvironment": "production",
+  "expected": {
+    "java.version": "21",
+    "server.port": "8080",
+    "DATABASE_URL": "required",
+    "logging.level": "INFO"
+  },
+  "actual": {
+    "java.version": "17",
+    "server.port": "8080",
+    "logging.level": "DEBUG"
+  }
+}

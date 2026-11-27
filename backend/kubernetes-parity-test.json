@@ -1,0 +1,8 @@
+
+{
+  "applicationName": "orders-api",
+  "sourceEnvironment": "development",
+  "targetEnvironment": "production",
+  "sourceYaml": "apiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: orders-api\n  namespace: default\nspec:\n  replicas: 1\n  selector:\n    matchLabels:\n      app: orders-api\n  template:\n    metadata:\n      labels:\n        app: orders-api\n    spec:\n      containers:\n        - name: orders-api\n          image: orders-api:1.0\n          ports:\n            - containerPort: 8080\n          env:\n            - name: DATABASE_URL\n              value: jdbc:mysql://localhost:3306/orders\n          resources:\n            requests:\n              cpu: 100m\n              memory: 128Mi\n            limits:\n              cpu: 500m\n              memory: 512Mi\n          readinessProbe:\n            httpGet:\n              path: /actuator/health\n              port: 8080",
+  "targetYaml": "apiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: orders-api\n  namespace: default\nspec:\n  replicas: 3\n  selector:\n    matchLabels:\n      app: orders-api\n  template:\n    metadata:\n      labels:\n        app: orders-api\n    spec:\n      containers:\n        - name: orders-api\n          image: orders-api:2.0\n          ports:\n            - containerPort: 8080\n          env:\n            - name: DATABASE_URL\n              valueFrom:\n                secretKeyRef:\n                  name: orders-db-secret\n                  key: url\n          resources:\n            requests:\n              cpu: 200m\n              memory: 256Mi\n          readinessProbe:\n            httpGet:\n              path: /actuator/health\n              port: 8080"
+}

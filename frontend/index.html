@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#101311" />
+  <title>Parity — Environment intelligence</title>
+  <script>document.documentElement.classList.add('auth-pending');</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Parity home"><span class="brand-mark"><i></i><i></i><i></i></span><span>parity<span class="brand-period">.</span></span></a>
+      <div class="workspace-switch"><div class="workspace-icon">A</div><div class="workspace-copy"><strong>Acme Platform</strong><small>Personal workspace</small></div><span class="chevron">⌄</span></div>
+      <div class="nav-label">WORKSPACE</div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-item active" href="#" aria-current="page"><span class="nav-icon">◈</span> Overview</a>
+        <a class="nav-item" href="#compare"><span class="nav-icon">⇄</span> Compare environments</a>
+        <a class="nav-item" href="#container-monitor"><span class="nav-icon">▣</span> Container monitor</a>
+        <a class="nav-item" href="#kubernetes-preflight"><span class="nav-icon">⌑</span> Kubernetes preflight</a>
+        <a class="nav-item" href="#deployment-review"><span class="nav-icon">⌘</span> Deployment review</a>
+        <a class="nav-item" href="#cloud-accounts"><span class="nav-icon">☁</span> Cloud accounts</a>
+        <a class="nav-item" href="#results"><span class="nav-icon">▤</span> Scan history <span class="nav-count">4</span></a>
+      </nav>
+      <div class="sidebar-bottom"><div class="help-card"><div class="help-spark">✳</div><strong>Need a hand?</strong><p>Learn how to get the most out of parity checks.</p><a href="#how-it-works">Explore the guide <span>↗</span></a></div><div class="profile"><div class="avatar" data-user-initials>U</div><div class="profile-copy"><strong data-user-name>Account</strong><small>Platform engineer</small></div><button class="profile-menu logout-button" id="logoutBtn" title="Sign out" aria-label="Sign out">↗</button></div></div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar"><div class="breadcrumb">Workspace <span>/</span> <strong>Overview</strong></div><div class="top-actions"><span class="backend-status" id="backendStatus"><i></i><span>Checking service</span></span><button class="icon-button" aria-label="Notifications">♧<b></b></button><div class="top-avatar" data-user-initials>U</div></div></header>
+      <div class="content-wrap">
+        <section class="welcome-row"><div><div class="eyebrow"><span class="eyebrow-line"></span> ENVIRONMENT INTELLIGENCE</div><h1>Ship with <span>confidence.</span></h1><p class="subhead">Catch configuration drift before it reaches production.</p></div><div class="date-chip"><span class="date-dot"></span> YOUR ENVIRONMENTS, IN SYNC</div></section>
+
+        <section class="hero-card" id="compare">
+          <div class="hero-grid"></div><div class="hero-copy"><div class="hero-kicker"><span class="pulse-dot"></span> PARITY CHECK</div><h2>Every environment<br />should feel like <em>home.</em></h2><p>Compare Kubernetes manifests across environments and surface the differences that matter.</p><a href="#compare-form" class="hero-link">Start a new comparison <span>↓</span></a></div>
+          <div class="orbit-scene" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit orbit-three"></div><div class="orbit-core"><span class="core-glyph">⇄</span></div><div class="orbit-node node-a"><span>DEV</span><b>✓</b></div><div class="orbit-node node-b"><span>PROD</span><b>↗</b></div><div class="orbit-spark spark-a"></div><div class="orbit-spark spark-b"></div></div>
+          <div class="hero-foot"><span>BUILT FOR KUBERNETES</span><span class="hero-foot-line"></span><span>DETERMINISTIC BY DESIGN</span></div>
+        </section>
+
+        <section class="section-heading" id="compare-form"><div><div class="section-kicker">01 <span>/</span> CONFIGURE</div><h2>Set up your comparison</h2></div><div class="yaml-badge"><span>◉</span> YAML analysis</div></section>
+        <div class="config-card">
+          <div class="config-top"><div class="input-wrap"><label for="appName">APPLICATION</label><div class="text-input"><span class="input-symbol">⌘</span><input id="appName" value="payments-api" /></div></div><div class="environment-flow"><div class="input-wrap"><label for="sourceEnv">SOURCE ENVIRONMENT</label><div class="text-input select-input"><span class="env-dot dev-dot"></span><select id="sourceEnv"><option>Development</option><option>Staging</option><option>Production</option></select><span class="select-chevron">⌄</span></div></div><div class="flow-arrow"><span></span>→<span></span></div><div class="input-wrap"><label for="targetEnv">TARGET ENVIRONMENT</label><div class="text-input select-input"><span class="env-dot prod-dot"></span><select id="targetEnv"><option>Production</option><option>Staging</option><option>Development</option></select><span class="select-chevron">⌄</span></div></div></div></div>
+          <div class="manifest-grid"><div class="manifest-panel"><div class="manifest-head"><div><span class="env-dot dev-dot"></span><strong id="sourceTitle">Development</strong><span class="manifest-tag">SOURCE</span></div><button class="mini-action" data-copy="sourceYaml" title="Copy source YAML">▢</button></div><div class="editor"><div class="line-numbers" id="sourceLines">1</div><textarea id="sourceYaml" spellcheck="false" aria-label="Source Kubernetes YAML"></textarea></div><div class="manifest-foot"><span><i class="valid-dot"></i> YAML manifest</span><span id="sourceCount">0 lines</span></div></div><div class="manifest-panel"><div class="manifest-head"><div><span class="env-dot prod-dot"></span><strong id="targetTitle">Production</strong><span class="manifest-tag">TARGET</span></div><button class="mini-action" data-copy="targetYaml" title="Copy target YAML">▢</button></div><div class="editor"><div class="line-numbers" id="targetLines">1</div><textarea id="targetYaml" spellcheck="false" aria-label="Target Kubernetes YAML"></textarea></div><div class="manifest-foot"><span><i class="valid-dot"></i> YAML manifest</span><span id="targetCount">0 lines</span></div></div></div>
+          <div class="config-actions"><div class="privacy-note"><span>◈</span> Your manifests are analyzed locally by your parity service.</div><div class="action-buttons"><button class="text-button" id="resetBtn">Reset sample</button><button class="scan-button" id="scanBtn"><span class="button-icon">✳</span><span class="button-label">Analyze parity</span><span class="button-arrow">↗</span></button></div></div>
+        </div>
+
+        <section class="results-section" id="results" aria-live="polite"><div class="section-heading result-heading"><div><div class="section-kicker">02 <span>/</span> INSIGHTS</div><h2>Parity insights</h2></div><span class="result-state" id="resultState">AWAITING ANALYSIS</span></div><div class="empty-state" id="emptyState"><div class="empty-icon"><span>⇄</span></div><strong>Your next insight starts here.</strong><p>Run a comparison to see drift, risk, and recommendations in one place.</p><div class="empty-decoration"><span></span><span></span><span></span><span></span><span></span></div></div><div class="results-content hidden" id="resultsContent"></div></section>
+        <section class="container-monitor" id="container-monitor">
+          <div class="section-heading"><div><div class="section-kicker">03 <span>/</span> CONTAINER POSTURE</div><h2>Container monitor</h2></div><span class="yaml-badge"><span>◉</span> Manifest-based checks</span></div>
+          <div class="monitor-intro"><span class="monitor-glyph">▣</span><div><strong>Check container safety before deployment.</strong><p>Review image pinning, resource budgets, health probes, and security settings from your Kubernetes manifest.</p></div><span class="monitor-mode"><i></i> STATIC ANALYSIS</span></div>
+          <div class="monitor-card">
+            <div class="monitor-toolbar"><label class="monitor-app-label" for="containerApp">APPLICATION<input id="containerApp" value="payments-api" /></label><div class="monitor-toolbar-actions"><span class="manifest-tag">KUBERNETES YAML</span><button class="text-button" id="containerSampleBtn">Load sample</button></div></div>
+            <div class="monitor-editor-wrap"><div class="monitor-line-numbers" id="containerLines">1</div><textarea id="containerYaml" spellcheck="false" aria-label="Kubernetes container manifest"></textarea></div>
+            <div class="monitor-footer"><span class="monitor-disclaimer"><span>ⓘ</span> Static checks only — no live cluster connection.</span><button class="scan-button" id="containerScanBtn"><span class="button-icon">✳</span><span class="button-label">Check container posture</span><span class="button-arrow">↗</span></button></div>
+          </div>
+          <div class="container-results hidden" id="containerResults" aria-live="polite"></div>
+        </section>
+        <section class="container-monitor kubernetes-preflight" id="kubernetes-preflight">
+          <div class="section-heading"><div><div class="section-kicker">04 <span>/</span> DEPLOYMENT PREFLIGHT</div><h2>Check Kubernetes references</h2></div><span class="yaml-badge"><span>⌑</span> Bundle analysis</span></div>
+          <div class="monitor-intro"><span class="monitor-glyph">⌑</span><div><strong>Catch broken resource links before applying YAML.</strong><p>Check Service selectors, Ingress and autoscaler targets, and workload references to ConfigMaps, Secrets, service accounts, and storage claims.</p></div><span class="monitor-mode"><i></i> OFFLINE CHECK</span></div>
+          <div class="monitor-card preflight-card">
+            <div class="monitor-toolbar"><label class="monitor-app-label" for="preflightApp">APPLICATION<input id="preflightApp" value="storefront" maxlength="160" /></label><div class="monitor-toolbar-actions"><label class="preflight-env-label" for="preflightEnv">ENVIRONMENT<select id="preflightEnv"><option>Production</option><option>Staging</option><option>Development</option></select></label><button class="text-button" id="preflightSampleBtn" type="button">Load sample</button></div></div>
+            <div class="monitor-editor-wrap"><div class="monitor-line-numbers" id="preflightLines">1</div><textarea id="preflightYaml" spellcheck="false" aria-label="Kubernetes manifest bundle"></textarea></div>
+            <div class="monitor-footer"><span class="monitor-disclaimer"><span>ⓘ</span> Include related resources in one YAML bundle for reference checks.</span><button class="scan-button" id="preflightScanBtn"><span class="button-icon">✳</span><span class="button-label">Run deployment preflight</span><span class="button-arrow">↗</span></button></div>
+          </div>
+          <div class="preflight-results hidden" id="preflightResults" aria-live="polite"></div>
+          <p class="disclaimer">Static checks only. Parity does not contact a Kubernetes cluster or validate API schemas, admission policies, or live capacity.</p>
+        </section>
+        <section class="deployment-review" id="deployment-review">
+          <div class="section-heading"><div><div class="section-kicker">05 <span>/</span> APPLICATION READINESS</div><h2>Review this deployment</h2></div><span class="yaml-badge"><span>✳</span> AI-assisted review</span></div>
+          <div class="review-intro"><div class="review-orbit">⌘</div><div><strong>Check your app against its deployment setup.</strong><p>Parity fetches a bounded set of configuration files from the current GitHub branch each time you review, then adds likely failure modes, exact corrections, validation commands, and deployment steps.</p></div></div>
+          <div class="review-card">
+            <div class="review-context-grid">
+              <label class="review-field"><span>APPLICATION NAME</span><input id="reviewApp" value="payments-api" placeholder="my-service" maxlength="120" /></label>
+              <label class="review-field repo-field"><span>GIT REPOSITORY URL</span><input id="repoUrl" type="url" placeholder="https://github.com/team/application" autocomplete="url" /></label>
+              <label class="review-field branch-field"><span>BRANCH</span><input id="repoBranch" value="main" placeholder="main" maxlength="120" /></label>
+              <label class="review-field repo-token-field"><span>GITHUB TOKEN <small>(OPTIONAL · PRIVATE REPOS)</small></span><input id="githubToken" type="password" placeholder="Fine-grained token with Contents: Read" autocomplete="off" /></label>
+            </div>
+            <div class="repo-note"><span>●</span> Public repos need no token. For private repos, use a fine-grained token limited to the selected repo with Contents: Read. It is sent only to GitHub for this review, not saved or sent to AI. <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">Create token</a> · up to 8 config files; .env and secret files are skipped.</div>
+              <div class="file-input-row"><div><strong>Optional additional files</strong><p>Add up to 4 files / 8,000 characters. GitHub deployment files are fetched automatically.</p></div><label class="file-picker">＋ Add files<input id="reviewFilePicker" type="file" multiple accept="Dockerfile,.yaml,.yml,.json,.toml,.properties,.env.example,.conf,.sh,.dockerfile,.tf,.xml,.gradle,.kts,.txt,.py,.js,.ts,.java,.go,.rb,.php,.cs,.md" /></label></div>
+            <div class="selected-files hidden" id="selectedReviewFiles"></div>
+            <label class="review-field code-path-field"><span>FILE PATH</span><input id="reviewFilePath" value="k8s/deployment.yaml" placeholder="path/to/deployment.yaml" maxlength="240" /></label>
+            <div class="review-code-wrap"><div class="review-code-head"><span><i></i> PASTE FILE CONTENT</span><span id="reviewCharCount">0 characters</span></div><textarea id="reviewCode" spellcheck="false" aria-label="Application or deployment file contents" placeholder="Paste the application config and deployment code you want reviewed…"></textarea></div>
+            <div class="review-submit-row"><p><span>◈</span> Secret-like values are masked before local AI analysis. Keep real credentials out of config files.</p><button class="scan-button review-submit" id="reviewSubmit"><span class="button-icon">✳</span><span class="button-label">Review deployment</span><span class="button-arrow">↗</span></button></div>
+          </div>
+          <div id="readinessResults" class="readiness-results hidden" aria-live="polite"></div>
+        </section>
+        <section class="cloud-accounts" id="cloud-accounts">
+          <div class="section-heading"><div><div class="section-kicker">06 <span>/</span> CLOUD CONNECTIONS</div><h2>Cloud accounts</h2></div><span class="yaml-badge"><span>☁</span> AWS · Google Cloud</span></div>
+          <div class="cloud-intro"><span class="cloud-glyph">↗</span><div><strong>Connect your infrastructure account.</strong><p>Account details are scoped to your sign-in. This first setup records delegated identity details only; live verification, monitoring, and deployment actions come after the hosted AWS identity is configured.</p></div></div>
+          <div class="cloud-layout">
+            <form class="cloud-connect-card" id="cloudConnectForm">
+              <div class="cloud-form-head"><strong>Add cloud account</strong><span class="manifest-tag">NO LONG-LIVED KEYS</span></div>
+              <label class="review-field"><span>PROVIDER</span><select id="cloudProvider"><option value="AWS">Amazon Web Services</option><option value="GCP">Google Cloud</option></select></label>
+              <label class="review-field"><span>CONNECTION NAME</span><input id="cloudDisplayName" required maxlength="100" placeholder="Production account" /></label>
+              <label class="review-field"><span id="cloudAccountLabel">AWS ACCOUNT ID</span><input id="cloudAccountId" required placeholder="123456789012" /></label>
+              <div id="awsCloudFields"><label class="review-field"><span>DEFAULT REGION</span><input id="cloudRegion" placeholder="us-east-1" /></label><p class="cloud-field-help">Parity generates the role ARN and external ID. You’ll open AWS CloudFormation to review and create a read-only monitoring role in your account.</p></div>
+              <div id="gcpCloudFields" class="hidden"><label class="review-field"><span>WORKLOAD IDENTITY PROVIDER</span><input id="cloudWifProvider" placeholder="projects/123456789/locations/global/workloadIdentityPools/parity/providers/aws" /></label><label class="review-field"><span>SERVICE ACCOUNT EMAIL</span><input id="cloudServiceAccount" placeholder="parity-monitor@project.iam.gserviceaccount.com" /></label><p class="cloud-field-help">Use Workload Identity Federation from the hosted AWS runtime; service account keys are not accepted.</p></div>
+              <button class="scan-button cloud-save" type="submit"><span class="button-icon">＋</span><span class="button-label">Save connection details</span><span class="button-arrow">↗</span></button>
+            </form>
+            <div class="cloud-connections-panel"><div class="cloud-panel-head"><div><strong>Saved cloud accounts</strong><small>Only visible to your account</small></div><button class="text-button" id="refreshCloudConnections" type="button">Refresh</button></div><div id="cloudConnectionsList" class="cloud-connections-list"><div class="cloud-empty">Loading your cloud connection details…</div></div></div>
+          </div>
+        </section>
+        <section class="how-section" id="how-it-works"><div><div class="section-kicker">A BETTER WAY TO SHIP</div><h2>Confidence, in three steps.</h2></div><div class="steps"><div class="step"><span>01</span><strong>Choose environments</strong><p>Set the application and environments you want to compare.</p></div><div class="step"><span>02</span><strong>Compare manifests</strong><p>We inspect resources, workloads, services, and configuration.</p></div><div class="step"><span>03</span><strong>Fix with context</strong><p>Review risk-weighted findings and practical recommendations.</p></div></div></section>
+        <footer class="footer"><span>© 2026 PARITY SYSTEMS</span><span>Made for calmer deployments <b>✳</b></span></footer>
+      </div>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="./auth-guard.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

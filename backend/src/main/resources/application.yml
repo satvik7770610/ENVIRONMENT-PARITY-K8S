@@ -1,0 +1,25 @@
+server:
+  port: 8080
+  error:
+    include-message: never
+spring:
+  application:
+    name: environment-parity-backend
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/environment_parity?serverTimezone=UTC}
+    username: ${DB_USERNAME:parity_app}
+    password: ${DB_PASSWORD:}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    enabled: true
+app:
+  ollama:
+    base-url: http://localhost:11434
+    model: qwen3:4b
+  cloud:
+    aws:
+      runtime-role-arn: ${APP_CLOUD_AWS_RUNTIME_ROLE_ARN:}
+      monitoring-template-url: ${APP_CLOUD_AWS_MONITORING_TEMPLATE_URL:}
